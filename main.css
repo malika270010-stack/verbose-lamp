@@ -1,0 +1,74 @@
+:root {
+  --bg: #fafafa;
+  --card: white;
+  --text: #111517;
+}
+
+.dark {
+  --bg: #202c37;
+  --card: #2b3945;
+  --text: white;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.header {
+  background: var(--card);
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.container {
+  padding: 30px 5%;
+}
+
+.filters {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+input,
+select,
+button {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: var(--card);
+  color: var(--text);
+}
+
+button {
+  cursor: pointer;
+}
+
+.countries {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.country-card {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 2px 8px #00000015;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.country-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.country-info {
+  padding: 20px;
+}
