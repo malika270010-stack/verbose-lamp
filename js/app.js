@@ -33,12 +33,35 @@ function countryCard(arr) {
   });
 }
 
-themeBtn.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
+let lightBtn = document.querySelector(".btnlight");
+let darkBtn = document.querySelector(".btndark");
 
-  const isDark = document.body.classList.contains("dark");
+let mode = localStorage.getItem("mode") || "light";
 
-  themeBtn.textContent = isDark ? " Light Mode" : " Dark Mode";
+if (mode == "light") {
+  document.body.classList.remove("darkmode");
+  lightBtn.classList.add("hidden");
+  darkBtn.classList.remove("hidden");
+} else if (mode == "dark") {
+  document.body.classList.add("darkmode");
+  lightBtn.classList.remove("hidden");
+  darkBtn.classList.add("hidden");
+}
+
+darkBtn.addEventListener("click", () => {
+  document.body.classList.add("darkmode");
+  localStorage.setItem("mode", "dark");
+
+  lightBtn.classList.remove("hidden");
+  darkBtn.classList.add("hidden");
+});
+
+lightBtn.addEventListener("click", () => {
+  document.body.classList.remove("darkmode");
+  localStorage.setItem("mode", "light");
+
+  lightBtn.classList.add("hidden");
+  darkBtn.classList.remove("hidden");
 });
 
 filterEl.addEventListener("change", (e) => {
